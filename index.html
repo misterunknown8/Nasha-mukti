@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nasha Mukti – One day at a time</title>
+<style>
+:root{--bg:#EEF4F8;--card:#fff;--ink:#14263A;--mute:#5B6B7B;--line:#DCE5EC;--teal:#1F8A8A;--teal2:#D9F0EF;--gold:#F2A33A;--gold2:#FFF1DA;--red:#D64545;--red2:#FDE8E8;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1B26;--card:#172635;--ink:#EAF1F7;--mute:#9DB0C2;--line:#27394B;--teal:#4FC3C0;--teal2:#16363A;--gold:#F5B452;--gold2:#3A2E17;--red:#F27878;--red2:#3A1C1F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1B26;--card:#172635;--ink:#EAF1F7;--mute:#9DB0C2;--line:#27394B;--teal:#4FC3C0;--teal2:#16363A;--gold:#F5B452;--gold2:#3A2E17;--red:#F27878;--red2:#3A1C1F;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:480px;margin:0 auto;height:100%;display:flex;flex-direction:column}
+main{flex:1;overflow-y:auto;padding:20px 18px 12px}
+h1{font-size:26px;line-height:1.2;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:19px;margin:0 0 10px}
+p{margin:0 0 10px}
+.mute{color:var(--mute);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.row{display:flex;gap:10px;align-items:center}
+.btn{flex:1;border:0;border-radius:14px;padding:14px;font:600 16px inherit;font-family:inherit;cursor:pointer;color:#fff;background:var(--teal);min-height:48px;text-align:center;text-decoration:none;display:block}
+.btn.alt{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn.red{background:var(--red);color:#fff}
+.btn:focus-visible,.tab:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ringwrap{display:flex;justify-content:center;margin:8px 0 14px}
+.ring{width:190px;height:190px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.big{font-size:56px;font-weight:700;line-height:1}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-size:20px}
+.coin{background:var(--gold2)}
+.msg{border-radius:14px;padding:14px;margin-top:12px;font-size:17px}
+.msg.good{background:var(--teal2)}
+.msg.soft{background:var(--gold2)}
+.tabs{display:flex;border-top:1px solid var(--line);background:var(--card);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tab{flex:1;border:0;background:none;color:var(--mute);padding:9px 2px 8px;font:600 12px inherit;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tab span{font-size:22px}
+.tab[aria-selected="true"]{color:var(--teal)}
+.tab.sos[aria-selected="true"]{color:var(--red)}
+.lb{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.lb:last-child{border:0}
+.lb .rk{width:28px;text-align:center;font-weight:700}
+.lb .id{flex:1}
+.lb.me{background:var(--teal2);border-radius:12px;padding:10px 10px;margin:4px -6px}
+.breath{width:150px;height:150px;border-radius:50%;background:var(--teal2);border:3px solid var(--teal);margin:14px auto;display:flex;align-items:center;justify-content:center;font-weight:600;transition:transform 4s ease-in-out}
+.breath.in{transform:scale(1.35)}
+input{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px inherit;font-family:inherit}
+label{font-size:14px;color:var(--mute);display:block;margin-bottom:4px}
+.hid{display:none}
+details{border-top:1px solid var(--line);padding:10px 0}
+summary{font-weight:600;cursor:pointer}
+details p{margin:8px 0 0;font-size:15px}
+ul{margin:0 0 10px;padding-left:20px}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.breath{transition:none}}
+</style>
+</head>
+<body>
+<div id="app">
+<main id="view"></main>
+<nav class="tabs" role="tablist" aria-label="Main">
+<button class="tab" role="tab" data-t="home"><span>🌅</span>Today</button>
+<button class="tab" role="tab" data-t="calm"><span>🫁</span>Calm</button>
+<button class="tab" role="tab" data-t="board"><span>🏆</span>Board</button>
+<button class="tab sos" role="tab" data-t="sos"><span>🚑</span>Help</button>
+</nav>
+</div>
+<script>
+(function(){
+var KEY="nashaMukti.v1",S;
+function load(){try{var r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return null}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+S=load()||{id:1000+Math.floor(Math.random()*9000),log:{},coins:0,streak:0,best:0,spend:200,contact:""};
+S.sm=S.sm||{};if(S.drink==null)S.drink=S.spend||200;if(S.cig==null)S.cig=0;
+S.contacts=S.contacts||(S.contact?[{name:"",n:S.contact}]:[]);
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+var quotes=["Every sober day is a gift you give your family.","You don’t have to be perfect. You just have to begin again.","Cravings pass. Usually within 20 minutes.","Small steps still move you forward.","Your future self is already thanking you.","Ask for help. It is a sign of strength.","Today you chose yourself."];
+var happy=["🎉","🌟","💪","🥳","🌈","🏅","✨"];
+var health=[[1,"Blood sugar and blood pressure start to settle."],[3,"Sleep begins to improve."],[7,"Energy and mood feel steadier."],[30,"Liver fat starts to reduce and skin looks fresher."]];
+var demo=[[3812,640],[2207,510],[7741,470],[1529,390],[9086,310],[4463,260],[6120,190],[2975,120],[8354,60]];
+var tab="home",v=document.getElementById("view");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function soberDays(){var n=0;for(var k in S.log)if(S.log[k]==="no")n++;return n}
+function home(){
+var t=today(),a=S.log[t],pct=Math.min(S.streak/30,1),C=2*Math.PI*80;
+var q=quotes[new Date().getDate()%quotes.length];
+var saved=soberDays()*(Number(S.drink)||0)+smokeFree()*(Number(S.cig)||0);
+var h='<h1>Nasha Mukti</h1><p class="mute">'+esc(q)+'</p>';
+h+='<div class="ringwrap"><div class="ring"><svg viewBox="0 0 190 190"><circle cx="95" cy="95" r="80" fill="none" stroke="var(--line)" stroke-width="14"/><circle cx="95" cy="95" r="80" fill="none" stroke="var(--teal)" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-pct))+'"/></svg><div class="c"><div class="big">'+S.streak+'</div><div class="mute">day streak</div></div></div></div>';
+h+='<div class="stats"><div class="stat coin">🪙<b>'+S.coins+'</b><span class="mute">coins</span></div><div class="stat">📅<b>'+S.best+'</b><span class="mute">best streak</span></div><div class="stat">💰<b>₹'+saved+'</b><span class="mute">saved</span></div></div>';
+h+='<div class="card"><h2>Daily check-in</h2>';
+if(!a){h+='<p>Did you drink today?</p><div class="row"><button class="btn" id="no">No, I didn’t</button><button class="btn alt" id="yes">Yes, I did</button></div>'}
+else if(a==="no"){var e=happy[S.streak%happy.length];h+='<div class="msg good">'+e+' Well done! You stayed sober today. +10 coins. See you tomorrow '+happy[(S.streak+3)%happy.length]+'</div>'}
+else{h+='<div class="msg soft">💙 No problem. Thank you for being honest. Tomorrow is a fresh start, and you can do it. 🌤️</div>'}
+if(a){var sa=S.sm[t];h+='<div style="height:14px"></div>';if(!sa)h+='<p>Did you smoke or chew tobacco today?</p><div class="row"><button class="btn" id="sno">No</button><button class="btn alt" id="syes">Yes</button></div>';else h+='<p class="mute">'+(sa==="no"?'🚭 Tobacco-free today. +5 coins. Great job!':'💙 Thank you for telling the truth. Tomorrow is another chance.')+'</p>'}
+h+='</div>'+monthCard()+sipCard();
+h+='<div class="card"><h2>Why it’s worth it</h2>';
+health.forEach(function(x){var on=S.streak>=x[0];h+='<p class="'+(on?'':'mute')+'">'+(on?'✅':'⏳')+' <b>'+x[0]+(x[0]===1?' day':' days')+':</b> '+x[1]+'</p>'});
+h+='</div><div class="card"><h2>Your daily habit cost</h2><label for="dk">Drinking, per day (₹)</label><input id="dk" type="number" inputmode="numeric" min="0" value="'+esc(S.drink)+'"><div style="height:10px"></div><label for="cg">Cigarettes or tobacco, per day (₹)</label><input id="cg" type="number" inputmode="numeric" min="0" value="'+esc(S.cig)+'"></div>';
+v.innerHTML=h;
+var no=document.getElementById("no"),yes=document.getElementById("yes");
+if(no)no.onclick=function(){S.log[t]="no";S.streak++;S.coins+=10;if(S.streak%7===0)S.coins+=50;S.best=Math.max(S.best,S.streak);save();home()};
+if(yes)yes.onclick=function(){S.log[t]="yes";S.streak=0;save();home()};
+var sno=document.getElementById("sno"),sy=document.getElementById("syes");
+if(sno)sno.onclick=function(){S.sm[t]="no";S.coins+=5;save();home()};
+if(sy)sy.onclick=function(){S.sm[t]="yes";save();home()};
+document.getElementById("dk").onchange=function(e){S.drink=Number(e.target.value)||0;save();home()};
+document.getElementById("cg").onchange=function(e){S.cig=Number(e.target.value)||0;save();home()};
+var yr=document.getElementById("yr");
+if(yr)yr.oninput=function(){var y=Number(yr.value);document.getElementById("yv").textContent=y;document.getElementById("si").textContent=fmt(P0()*12*y);document.getElementById("sv").textContent=fmt(sip(P0(),y));var C=sip(P0(),y);document.getElementById("yw").textContent=y;document.getElementById("w1").textContent=fmt(swp(C,25));document.getElementById("w2").textContent=fmt(C*0.08/12)};
+}
+function smokeFree(){var n=0;for(var k in S.sm)if(S.sm[k]==="no")n++;return n}
+function monthCard(){
+var d=new Date(),p=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"),dr=0,sm=0,sd=0,ss=0;
+for(var k in S.log)if(k.indexOf(p)===0){if(S.log[k]==="yes")dr++;else sd++}
+for(var k2 in S.sm)if(k2.indexOf(p)===0){if(S.sm[k2]==="yes")sm++;else ss++}
+var dk=Number(S.drink)||0,cg=Number(S.cig)||0,spent=dr*dk+sm*cg,kept=sd*dk+ss*cg,yr=(dk+cg)*365;
+var last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),end=d.getDate()>=last-2;
+var amt=spent>0?spent:kept;
+var ideas=[[500,"a week of fruits, milk and healthy food for your home"],[1500,"school books and fees for a child"],[3000,"a health check-up for your parents"],[6000,"a weekend trip with your family"],[12000,"a good phone, or a course that builds your future"]];
+var list=ideas.filter(function(x){return amt>=x[0]}).map(function(x){return"<li>"+x[1]+"</li>"}).join("")||"<li>a nice meal with the people you love</li>";
+var h='<div class="card"><h2>'+d.toLocaleString("en-IN",{month:"long"})+' money report'+(end?' 📬':'')+'</h2>';
+if(dk+cg===0)return h+'<p class="mute">Enter your daily spend at the bottom of this page to see where your money goes.</p></div>';
+h+='<div class="row"><div class="stat" style="flex:1">💸<b>₹'+spent+'</b><span class="mute">spent on habit</span></div><div class="stat" style="flex:1">🐖<b>₹'+kept+'</b><span class="mute">kept safe</span></div></div>';
+if(spent>0)h+='<p style="margin-top:12px">This month the habit took <b>₹'+spent+'</b>. That money could have given your family:</p><ul>'+list+'</ul><div class="msg soft">💙 Someone at home is waiting for you to be well. They would give up all of this money just to see you healthy and smiling. You are not a bad person. You are stuck in a habit that is hard to break, and every “no” is a day you choose them and yourself. You can start again today.</div>';
+else if(kept>0)h+='<p style="margin-top:12px">You kept <b>₹'+kept+'</b> safe this month. It can now give your family:</p><ul>'+list+'</ul><div class="msg good">🌟 Think about their faces when they see you healthy. That is what you are building, one day at a time.</div>';
+else h+='<p class="mute" style="margin-top:12px">Answer the daily check-in and your report will appear here.</p>';
+if(yr>0)h+='<p class="note" style="margin-top:10px">If nothing changes, this habit costs about ₹'+yr+' a year.</p>';
+return h+'</div>'}
+function P0(){return((Number(S.drink)||0)+(Number(S.cig)||0))*30}
+function sip(P,y){var r=0.01,n=y*12;return P*((Math.pow(1+r,n)-1)/r)*(1+r)}
+function fmt(x){x=Math.round(x);if(x>=1e7)return"₹"+(x/1e7).toFixed(2)+" crore";if(x>=1e5)return"₹"+(x/1e5).toFixed(2)+" lakh";return"₹"+x.toLocaleString("en-IN")}
+function swp(C,y){var r=0.08/12,n=y*12;return C*r/(1-Math.pow(1+r,-n))}
+function sipCard(){
+var P=P0(),h='<div class="card"><h2>📈 If this money grew instead</h2>';
+if(!P)return h+'<p class="mute">Enter your daily spend at the bottom of this page to see what it could become.</p></div>';
+h+='<p>Your daily spend adds up to about <b>'+fmt(P)+'</b> a month. If you put it into a monthly SIP at an assumed <b>12% a year</b>, it could grow to:</p>';
+h+='<div class="stats" style="grid-template-columns:repeat(3,1fr)">'+[10,20,30].map(function(y){return'<div class="stat"><span class="mute">'+y+' years</span><b style="font-size:15px">'+fmt(sip(P,y))+'</b></div>'}).join("")+'</div>';
+h+='<label for="yr">Choose how long: <b id="yv">20</b> years</label><input id="yr" type="range" min="1" max="40" value="20" style="padding:0"><p style="margin-top:10px">You invest <b id="si">'+fmt(P*12*20)+'</b> and it could become <b id="sv">'+fmt(sip(P,20))+'</b>.</p>';
+h+='<div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px"><h2 style="font-size:17px">🏦 Then, a monthly income from it</h2><p>After <b id="yw">20</b> years, move this money into a Systematic Withdrawal Plan (SWP) at an assumed <b>8% a year</b>, and you could draw:</p><div class="stats" style="grid-template-columns:1fr 1fr"><div class="stat"><b id="w1">'+fmt(swp(sip(P,20),25))+'</b><span class="mute">every month for 25 years</span></div><div class="stat"><b id="w2">'+fmt(sip(P,20)*0.08/12)+'</b><span class="mute">every month, and the money stays intact</span></div></div><p class="note">An SWP takes a fixed amount out each month while the rest keeps growing. It can pay for retirement, your child’s fees or a medical emergency.</p></div>';
+h+='<div class="msg good">🌿 That could be a peaceful retirement, your child’s education and a safer life for your family. Every day you stay free of drink and tobacco is a day this money works for them.</div>';
+return h+'<p class="note" style="margin-top:10px">The 12% and 8% returns are assumptions, not promises. Real market returns go up and down. This is not financial advice.</p></div>'}
+var timer=null,ut=null;
+function calm(){
+v.innerHTML='<h1>Calm down</h1><p class="mute">Feeling a craving or had a drink? Slow down and breathe. Don’t drive. Cravings fade in about 20 minutes.</p><div class="card" style="text-align:center"><div class="breath" id="b">Breathe in</div><p id="bt" class="mute">4 seconds in, 4 seconds out</p><div class="row"><button class="btn" id="go">Start</button></div></div><div class="card"><h2>While you wait</h2><p>💧 Drink a glass of water</p><p>🚶 Walk outside for five minutes</p><p>📞 Call someone you trust</p><p>🍋 Have a snack or juice</p></div><div class="card"><h2>20-minute urge timer</h2><p class="mute">Tell yourself: “I’ll decide after the timer.” Most urges fade before it ends.</p><div class="big" id="ul" style="font-size:40px;text-align:center;margin:8px 0 14px">20:00</div><button class="btn" id="u20">Start 20-minute timer</button></div><div class="card"><h2>Self-control exercises</h2><details open><summary>🌊 Urge surfing (3 min)</summary><p>Sit still. Notice where you feel the craving and rate it from 1 to 10. Watch it rise, peak and fall like a wave without acting on it. Rate it again each minute.</p></details><details><summary>🧠 5-4-3-2-1 grounding</summary><p>Name 5 things you see, 4 you can touch, 3 you hear, 2 you smell and 1 you taste. It pulls your mind out of the craving.</p></details><details><summary>💪 Move for 2 minutes</summary><p>10 squats, 10 push-ups (wall push-ups are fine) and 20 jumping jacks. Repeat once. Exercise lowers cravings and lifts your mood.</p></details><details><summary>😮‍💨 4-7-8 breathing</summary><p>Breathe in for 4 seconds, hold for 7, breathe out slowly for 8. Repeat 4 times.</p></details><details><summary>🧘 Muscle release</summary><p>Tighten each muscle group for 5 seconds, then let go, from your feet up to your face. Notice how your body feels afterwards.</p></details><details><summary>✍️ Write your reasons</summary><p>Write 3 reasons you want to quit and the name of one person who will be proud of you. Read them aloud.</p></details><details><summary>🚪 Change your place</summary><p>Leave the place where you usually drink. Go to a park, a temple, a friend’s house or a busy street. Staying away from the trigger makes the urge weaker.</p></details><details><summary>🗣️ Say it out loud</summary><p>“I am not drinking today. This feeling will pass.” Repeat it slowly 5 times.</p></details></div>';
+var b=document.getElementById("b"),go=document.getElementById("go");
+go.onclick=function(){if(timer){clearInterval(timer);timer=null;b.className="breath";b.textContent="Breathe in";go.textContent="Start";return}
+var inh=false,n=0;go.textContent="Stop";
+function step(){inh=!inh;b.className="breath"+(inh?" in":"");b.textContent=inh?"Breathe in":"Breathe out";n++}
+step();timer=setInterval(step,4000)};
+var ub=document.getElementById("u20"),ul=document.getElementById("ul");
+ub.onclick=function(){if(ut){clearInterval(ut);ut=null;ul.textContent="20:00";ub.textContent="Start 20-minute timer";return}
+var left=1200;ub.textContent="Stop";ul.textContent="20:00";
+ut=setInterval(function(){left--;var m=Math.floor(left/60),s=left%60;ul.textContent=m+":"+String(s).padStart(2,"0");if(left<=0){clearInterval(ut);ut=null;S.coins+=10;save();ul.textContent="You did it! 🎉 +10 coins";ub.textContent="Start 20-minute timer"}},1000)};
+}
+function board(){
+var rows=demo.map(function(r){return{id:r[0],c:r[1],me:false}});
+rows.push({id:S.id,c:S.coins,me:true});
+rows.sort(function(a,b){return b.c-a.c});
+var h='<h1>Leaderboard</h1><p class="mute">Everyone appears only as a number. No names, ever.</p><div class="card">';
+rows.forEach(function(r,i){var m=i===0?"🥇":i===1?"🥈":i===2?"🥉":(i+1);
+h+='<div class="lb'+(r.me?' me':'')+'"><div class="rk">'+m+'</div><div class="id">User #'+r.id+(r.me?' (you)':'')+'</div><div>🪙 <b>'+r.c+'</b></div></div>'});
+h+='</div><p class="note">Prototype: other users shown here are sample data. A live board needs a small server.</p>';
+v.innerHTML=h;
+}
+var loc=null,pend=false;
+function cacheLoc(){if(navigator.geolocation)navigator.geolocation.getCurrentPosition(function(p){loc=p.coords.latitude+","+p.coords.longitude},function(){},{timeout:8000,maximumAge:60000})}
+function smsHref(){var n=S.contacts.map(function(c){return c.n.replace(/[^0-9+]/g,"")}).filter(Boolean);
+var m="EMERGENCY: I need help. Please call me or come to me now."+(loc?" My location: https://maps.google.com/?q="+loc:"")+" (Sent from the Nasha Mukti app)";
+return"sms:"+n.join(",")+(/iPhone|iPad|iPod/.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(m)}
+function askAlert(){
+if(!S.contacts.length)return;
+var o=document.createElement("div");o.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9";
+o.innerHTML='<div class="card" style="max-width:380px;margin:0"><h2>Tell your loved ones?</h2><p>Send an emergency message with your location to '+S.contacts.length+(S.contacts.length===1?' person':' people')+' you saved.</p><div class="row"><a class="btn red" id="ao" href="'+esc(smsHref())+'">Send alert</a><button class="btn alt" id="ax">Not now</button></div></div>';
+document.body.appendChild(o);
+function close(){if(o.parentNode)o.parentNode.removeChild(o)}
+document.getElementById("ao").onclick=function(){this.setAttribute("href",smsHref());setTimeout(close,400)};
+document.getElementById("ax").onclick=close}
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&pend){pend=false;askAlert()}});
+function contactsCard(){
+var h='<div class="card"><h2>🤝 People to alert</h2><p class="mute">When you call an emergency number, the app will offer to message these people with your location.</p>';
+S.contacts.forEach(function(c,i){h+='<div class="lb"><div class="id">'+esc(c.name||"Contact")+'<div class="mute">'+esc(c.n)+'</div></div><button class="btn alt" style="flex:0 0 auto;padding:8px 14px;min-height:40px" data-rm="'+i+'" aria-label="Remove contact">✕</button></div>'});
+if(S.contacts.length<5)h+='<div style="height:8px"></div><label for="cn">Name (optional)</label><input id="cn" type="text" placeholder="e.g. Mother"><div style="height:8px"></div><label for="cp">Phone number</label><input id="cp" type="tel" inputmode="tel" placeholder="+91 …"><div style="height:10px"></div><button class="btn alt" id="ca">+ Add person</button>';
+if(S.contacts.length)h+='<div style="height:10px"></div><a class="btn red al" href="'+esc(smsHref())+'">📲 Alert them now</a>';
+return h+'<p class="note" style="margin-top:8px">Your phone opens the message with everything filled in. Just tap Send. You can save up to 5 people.</p></div>'}
+function sos(){
+cacheLoc();
+v.innerHTML='<h1>Emergency help</h1><p class="mute">If someone is unconscious, vomiting repeatedly, shaking or having a seizure, call an ambulance now.</p>'+
+'<div class="card"><a class="btn red em" href="tel:108">🚑 Call ambulance (108)</a><div style="height:10px"></div><a class="btn red em" href="tel:112">🆘 Call emergency (112)</a></div>'+
+'<div class="card"><h2>Nearest hospital</h2><button class="btn" id="hos">📍 Find hospitals near me</button><p class="note" id="hs" style="margin-top:8px"></p></div>'+
+'<div class="card"><h2>Talk to someone</h2><a class="btn alt" href="tel:14416">💬 Tele-MANAS helpline (14416)</a></div>'+
+contactsCard();
+var ca=document.getElementById("ca");
+if(ca)ca.onclick=function(){var p=document.getElementById("cp").value.replace(/[^0-9+]/g,"");if(p.length<7)return;S.contacts.push({name:document.getElementById("cn").value.trim().slice(0,30),n:p});save();sos()};
+document.querySelectorAll("[data-rm]").forEach(function(b){b.onclick=function(){S.contacts.splice(Number(b.dataset.rm),1);save();sos()}});
+document.querySelectorAll(".em").forEach(function(a){a.onclick=function(){pend=true}});
+document.querySelectorAll(".al").forEach(function(a){a.onclick=function(){a.setAttribute("href",smsHref())}});
+document.getElementById("hos").onclick=function(){
+var hs=document.getElementById("hs"),base="https://www.google.com/maps/search/hospitals+near+me";
+function open(u){window.open(u,"_blank")}
+if(!navigator.geolocation){open(base);return}
+hs.textContent="Finding your location…";
+navigator.geolocation.getCurrentPosition(function(p){hs.textContent="";open("https://www.google.com/maps/search/hospital/@"+p.coords.latitude+","+p.coords.longitude+",14z")},function(){hs.textContent="Location is off. Opening a general search.";open(base)},{timeout:8000});
+};
+}
+function render(){
+if(timer){clearInterval(timer);timer=null}
+if(ut){clearInterval(ut);ut=null}
+document.querySelectorAll(".tab").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===tab)});
+({home:home,calm:calm,board:board,sos:sos})[tab]();v.scrollTop=0;
+}
+document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){tab=b.dataset.t;render()}});
+render();
+})();
+</script>
+</body>
+</html>
